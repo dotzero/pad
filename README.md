@@ -1,7 +1,5 @@
 # Pad
 
-![](./static/logo.png)
-
 A dead-simple shared text pad. Paste text, get a link, share it with anyone.
 
 Unlike pastebin-like services, every shared page remains editable, making Pad feel more like a lightweight internet clipboard than a publishing platform. No accounts, no permissions, no formatting controls, and no unnecessary features.
