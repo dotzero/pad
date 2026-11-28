@@ -1,8 +1,8 @@
-# github.com/ajg/form v1.5.1
-## explicit
+# github.com/ajg/form v1.9.0
+## explicit; go 1.17
 github.com/ajg/form
-# github.com/go-chi/chi/v5 v5.3.0
-## explicit; go 1.23
+# github.com/go-chi/chi/v5 v5.5.0
+## explicit; go 1.24
 github.com/go-chi/chi/v5
 github.com/go-chi/chi/v5/middleware
 # github.com/go-chi/render v1.0.3
@@ -20,7 +20,7 @@ github.com/matryer/is
 # github.com/speps/go-hashids/v2 v2.0.1
 ## explicit; go 1.14
 github.com/speps/go-hashids/v2
-# github.com/yuin/goldmark v1.8.2
+# github.com/yuin/goldmark v1.8.7
 ## explicit; go 1.22
 github.com/yuin/goldmark
 github.com/yuin/goldmark/ast
@@ -34,13 +34,13 @@ github.com/yuin/goldmark/util
 # github.com/zero-pkg/tpl v1.1.0
 ## explicit; go 1.26
 github.com/zero-pkg/tpl
-# go.etcd.io/bbolt v1.4.3
-## explicit; go 1.23
+# go.etcd.io/bbolt v1.5.0
+## explicit; go 1.25.0
 go.etcd.io/bbolt
 go.etcd.io/bbolt/errors
 go.etcd.io/bbolt/internal/common
 go.etcd.io/bbolt/internal/freelist
-# golang.org/x/sys v0.29.0
-## explicit; go 1.18
+# golang.org/x/sys v0.50.0
+## explicit; go 1.26.0
 golang.org/x/sys/unix
 golang.org/x/sys/windows
