@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>{{ .Padname }} — Pad</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,48 +14,58 @@
     <link href="/assets/css/application.css" rel="stylesheet" media="screen" />
     <link href="/assets/css/print.css" rel="stylesheet" media="print" />
 </head>
-<body class="m-0 min-h-screen overflow-x-hidden bg-[#ebeef2] bg-[url('/assets/images/bg.png')] bg-left-top bg-repeat p-0 font-sans text-sm font-normal text-[#b7bdc3]">
-    <a href="/" class="absolute left-[30px] top-[15px] z-[2] flex h-[38px] items-center gap-2 max-[640px]:hidden" aria-label="Pad home">
-        <img src="/assets/logo.png" alt="" class="h-[38px] w-[38px]" />
-        <span class="font-sans text-[20px] font-normal leading-none text-[#3a3b3c]">Pad</span>
-    </a>
-    <div class="hidden overflow-hidden rounded-[8px] border border-[#cfd5dc] bg-[#f7f9fb] shadow-[0_1px_2px_rgba(80,83,87,0.12)] max-[640px]:absolute max-[640px]:left-4 max-[640px]:top-[18px] max-[640px]:z-[2] max-[640px]:inline-flex">
-        <button type="button" id="copy_button" class="flex min-w-10 items-center justify-center px-3 py-2 text-[#3a3b3c] hover:bg-[#eef2f6] active:bg-[#e9edf2] max-[640px]:px-2.5" aria-label="Copy text" title="Copy text">
-            <svg class="h-5 w-5 max-[640px]:h-6 max-[640px]:w-6" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-        </button>
-    </div>
-    <div class="absolute right-[30px] top-[15px] z-[2] inline-flex overflow-hidden rounded-[8px] border border-[#cfd5dc] bg-[#f7f9fb] shadow-[0_1px_2px_rgba(80,83,87,0.12)] max-[640px]:right-4 max-[640px]:top-[18px]">
-        <button type="button" id="copy_link_button" class="flex min-w-10 items-center justify-center border-r border-[#cfd5dc] px-3 py-2 text-[#3a3b3c] hover:bg-[#eef2f6] active:bg-[#e9edf2] max-[640px]:min-w-8 max-[640px]:px-1.5" aria-label="Copy page link" title="Copy page link">
-            <svg class="h-5 w-5 max-[640px]:h-6 max-[640px]:w-6" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-        </button>
-        <a href="/{{ .Padname }}" class="border-r border-[#cfd5dc] px-4 py-2 font-sans text-sm font-normal leading-5 text-[#3a3b3c] hover:bg-[#eef2f6] active:bg-[#e9edf2] max-[640px]:px-1.5 max-[640px]:text-[1.2rem] max-[640px]:leading-[1.4rem] {{ if eq .Mode "edit" }}bg-[#e9edf2]{{ end }}">Edit</a>
-        <a href="/md/{{ .Padname }}" class="border-r border-[#cfd5dc] px-4 py-2 font-sans text-sm font-normal leading-5 text-[#3a3b3c] hover:bg-[#eef2f6] active:bg-[#e9edf2] max-[640px]:px-1.5 max-[640px]:text-[1.2rem] max-[640px]:leading-[1.4rem] {{ if eq .Mode "markdown" }}bg-[#e9edf2]{{ end }}">Markdown</a>
-        <a href="/raw/{{ .Padname }}" class="px-4 py-2 font-sans text-sm font-normal leading-5 text-[#3a3b3c] hover:bg-[#eef2f6] active:bg-[#e9edf2] max-[640px]:px-1.5 max-[640px]:text-[1.2rem] max-[640px]:leading-[1.4rem]">Raw</a>
-    </div>
-    <div class="stack absolute bottom-[45px] left-[30px] right-[30px] top-[61px] rounded-[3px] shadow-[0_0_9px_rgba(121,126,133,0.15)] max-[640px]:bottom-6 max-[640px]:left-4 max-[640px]:right-4 max-[640px]:top-[74px]">
-        <div class="absolute -top-0.5 bottom-0 left-0 right-0 rounded-[3px] bg-[#fdfeff] shadow-[0_1px_2px_rgba(80,83,87,0.25)]">
-            <div class="absolute -top-px bottom-0.5 -left-0.5 -right-0.5 rounded-[3px] bg-[#fdfeff] shadow-[0_1px_0_rgba(61,64,67,0.2)]">
-                <div class="absolute bottom-px -left-0.5 -right-0.5 top-0 rounded-[3px] border border-[#dcdde1] bg-[#fdfeff] px-5 py-[18px] font-sans text-[15px] font-normal leading-5 text-[#3a3b3c] max-[640px]:px-3.5 max-[640px]:pb-4 max-[640px]:pt-3.5">
-                    {{ if eq .Mode "markdown" }}
-                    <div class="markdown-content pad-contents h-full overflow-y-auto pr-1.5">{{ .Markdown }}</div>
-                    <textarea name="contents" id="contents" class="hidden">{{ .Content }}</textarea>
-                    {{ else }}
-                    <textarea name="contents" id="contents" class="pad-contents m-0 h-full w-full resize-none overflow-y-auto whitespace-pre-wrap border border-transparent bg-transparent py-0 pl-0 pr-1.5 font-sans text-[15px] font-normal leading-5 text-[#3a3b3c] max-[640px]:text-base" spellcheck="true">{{ .Content }}</textarea>
-                    {{ end }}
-                </div>
-            </div>
+<body>
+    <a class="skip-link" href="#pad-content">Skip to content</a>
+    <header class="toolbar">
+        <a href="/" class="brand" aria-label="Pad home" title="Create a new pad">
+            <img src="/assets/logo.png" alt="" width="36" height="36" />
+            <span>Pad</span>
+        </a>
+        <nav class="view-switcher" aria-label="Page view">
+            <a href="/{{ .Padname }}" class="view-option {{ if eq .Mode "edit" }}is-selected{{ end }}" {{ if eq .Mode "edit" }}aria-current="page"{{ end }}>Edit</a>
+            <a href="/md/{{ .Padname }}" class="view-option {{ if eq .Mode "markdown" }}is-selected{{ end }}" {{ if eq .Mode "markdown" }}aria-current="page"{{ end }}>Markdown</a>
+            <a href="/raw/{{ .Padname }}" class="view-option">Raw</a>
+        </nav>
+        <div class="toolbar-actions">
+            <button type="button" id="copy_button" class="icon-button" aria-label="Copy text" title="Copy text">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+            <button type="button" id="copy_link_button" class="share-button" aria-label="Copy page link" title="Copy page link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-5 7-1.5 1.5a4.24 4.24 0 0 1-6-6L5 8a4.24 4.24 0 0 1 6 0m2 8a4.24 4.24 0 0 0 6 0l2.5-2.5a4.24 4.24 0 0 0-6-6L14 9" transform="translate(0 -1)"/></svg>
+                <span>Copy link</span>
+            </button>
         </div>
-    </div>
-    <div id="printable_contents" class="pad-contents hidden"></div>
-    <div id="toast" class="pointer-events-none fixed left-1/2 top-4 z-10 hidden -translate-x-1/2 rounded-[8px] bg-[#242628]/80 px-4 py-2 font-sans text-sm font-normal text-white shadow-[0_2px_8px_rgba(36,38,40,0.2)] transition-opacity duration-200 ease-linear max-[640px]:top-3"></div>
+    </header>
 
-    <script src="https://code.jquery.com/jquery.min.js"></script>
-    <script src="/assets/js/application.js"></script>
+    <main class="workspace" id="pad-content" tabindex="-1">
+        <section class="document" aria-label="Shared text pad">
+            <header class="document-header">
+                <div class="document-identity">
+                    <h1>Shared pad</h1>
+                    <span class="pad-id" title="Pad ID">{{ .Padname }}</span>
+                </div>
+                <span id="save_status" class="save-status" role="status" aria-live="polite" data-state="saved">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="save_status_text">{{ if eq .Mode "markdown" }}Markdown preview{{ else }}All changes saved{{ end }}</span>
+                </span>
+            </header>
+            <div class="editor-surface">
+                {{ if eq .Mode "markdown" }}
+                <article class="markdown-content pad-contents" aria-label="Markdown preview" tabindex="0">{{ .Markdown }}</article>
+                <textarea name="contents" id="contents" hidden>{{ .Content }}</textarea>
+                {{ else }}
+                <textarea name="contents" id="contents" class="pad-contents editor" aria-label="Pad text" placeholder="Start writing, or paste something here…" spellcheck="true">{{ .Content }}</textarea>
+                {{ end }}
+            </div>
+            <footer class="document-footer">
+                <span>{{ if eq .Mode "markdown" }}Preview of your saved text.{{ else }}Just write. Your changes save automatically.{{ end }}</span>
+                <span id="word_count" class="word-count"></span>
+            </footer>
+        </section>
+        <p class="sharing-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 6-1 1a4.24 4.24 0 0 1-6-6l3-3a4.24 4.24 0 0 1 6 0m2 10a4.24 4.24 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1 1"/></svg>Anyone with the link can view and edit.</p>
+    </main>
+    <div id="printable_contents" class="pad-contents" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/assets/js/application.js" defer></script>
 </body>
 </html>

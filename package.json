@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "test": "node --test tests/*.test.cjs",
     "css:build": "tailwindcss -i ./static/css/source.css -o ./static/css/application.css --minify",
     "css:watch": "tailwindcss -i ./static/css/source.css -o ./static/css/application.css --watch"
   },
